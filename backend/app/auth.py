@@ -18,10 +18,12 @@ pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
 
 def verify_password(plain_password, hashed_password):
-    return pwd_context.verify(plain_password, hashed_password)
+    # bcrypt has a 72-byte limit, truncate if necessary
+    return pwd_context.verify(plain_password[:72] if len(plain_password) > 72 else plain_password, hashed_password)
 
 def get_password_hash(password):
-    return pwd_context.hash(password)
+    # bcrypt has a 72-byte limit, truncate if necessary
+    return pwd_context.hash(password[:72] if len(password) > 72 else password)
 
 def create_access_token(data: dict, expires_delta: timedelta = None):
     to_encode = data.copy()

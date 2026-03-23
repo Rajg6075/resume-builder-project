@@ -138,8 +138,8 @@ def create_resume(
             title=db_resume.title,
             template_id=db_resume.template_id or "modern",
             data=data_dict,
-            created_at=str(db_resume.created_at),
-            updated_at=str(db_resume.updated_at)
+            created_at=db_resume.created_at.isoformat() if db_resume.created_at else None,
+            updated_at=db_resume.updated_at.isoformat() if db_resume.updated_at else None
         )
     except Exception as e:
         import traceback
@@ -171,8 +171,8 @@ def list_resumes(
             title=r.title,
             template_id=r.template_id or "modern",
             data=data,
-            created_at=str(r.created_at),
-            updated_at=str(r.updated_at)
+            created_at=r.created_at.isoformat() if r.created_at else None,
+            updated_at=r.updated_at.isoformat() if r.updated_at else None
         ))
     return result
 
@@ -205,8 +205,8 @@ def get_resume(
         title=resume.title,
         template_id=resume.template_id or "modern",
         data=data,
-        created_at=str(resume.created_at),
-        updated_at=str(resume.updated_at)
+        created_at=resume.created_at.isoformat() if resume.created_at else None,
+        updated_at=resume.updated_at.isoformat() if resume.updated_at else None
     )
 
 @app.put("/resumes/{resume_id}", response_model=ResumeResponse)
@@ -249,8 +249,8 @@ def update_resume(
             title=db_resume.title,
             template_id=db_resume.template_id or "modern",
             data=data,
-            created_at=str(db_resume.created_at),
-            updated_at=str(db_resume.updated_at)
+            created_at=db_resume.created_at.isoformat() if db_resume.created_at else None,
+            updated_at=db_resume.updated_at.isoformat() if db_resume.updated_at else None
         )
     except Exception as e:
         raise HTTPException(
@@ -575,8 +575,8 @@ def get_dashboard_stats(
             title=r.title,
             template_id=r.template_id or "modern",
             data=data,
-            created_at=str(r.created_at),
-            updated_at=str(r.updated_at)
+            created_at=r.created_at.isoformat() if r.created_at else None,
+            updated_at=r.updated_at.isoformat() if r.updated_at else None
         ))
     
     # Calculate average ATS score for recent resumes
@@ -709,8 +709,8 @@ def apply_template(
             title=db_resume.title,
             template_id=db_resume.template_id or "modern",
             data=resume_data,
-            created_at=str(db_resume.created_at),
-            updated_at=str(db_resume.updated_at)
+            created_at=db_resume.created_at.isoformat() if db_resume.created_at else None,
+            updated_at=db_resume.updated_at.isoformat() if db_resume.updated_at else None
         ),
         message=f"Resume created successfully with {template.name} template"
     )
